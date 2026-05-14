@@ -1,0 +1,89 @@
+# Brief — the locked contract for one revenue motion.
+# Lifecycle: draft -> exploring -> locked -> archived
+# Locked briefs are tamper-evident; do not edit after lock.
+
+schema_version: 1
+
+# ------------------------------------------------------------
+# Identity & lifecycle
+# ------------------------------------------------------------
+brief_id: "<short-slug>"
+title: "<human-readable title>"
+status: "draft"                    # draft | exploring | locked | archived
+created_at: "<ISO 8601 UTC>"
+created_by: "<operator handle>"
+inherits_from:
+  - "os/ICP.md"
+  - "os/TOV.md"
+
+# ------------------------------------------------------------
+# Hypothesis & success criteria
+# ------------------------------------------------------------
+hypothesis: |
+  We believe [WHO] will respond to [ANGLE] because [REASON].
+  Success looks like [SPECIFIC METRIC] within [TIMEFRAME].
+
+success_criteria:
+  reply_rate_target: 0.04
+  meetings_target: 5
+  run_window_days: 21
+
+# ------------------------------------------------------------
+# Targeting (ICP)
+# ------------------------------------------------------------
+icp:
+  firmographics:
+    headcount: [11, 200]
+    arr_band: ["1-5M", "5-10M"]
+    industries: ["B2B SaaS", "B2B Services"]
+    geos: ["US", "Canada", "UK"]
+  technographics:
+    must_have: []
+    must_not_have: []
+  personas:
+    - title_keywords: ["Head of RevOps", "VP RevOps", "RevOps Manager"]
+      seniority: ["Director", "VP", "Head"]
+  anti_icp:
+    - "Series A or earlier (no budget)"
+    - "Enterprise > 1000 employees (different motion)"
+
+# ------------------------------------------------------------
+# Source policy
+# ------------------------------------------------------------
+input:
+  mode: "seed_csv"                 # signal_trigger | seed_csv
+  seed_csv_path: ""
+  signal_trigger: ""
+
+# ------------------------------------------------------------
+# Angle & copy inputs
+# ------------------------------------------------------------
+angle:
+  style: "peer_story"              # peer_story | poke_the_bear | classic_twist | cryptic_idea | industry_insight
+  pain_named: ""
+  proof_points: []
+
+# ------------------------------------------------------------
+# Sequence config
+# ------------------------------------------------------------
+sequence:
+  channels: ["email", "linkedin"]
+  email_steps: 3
+  linkedin_steps: 2
+  cadence_days: [0, 4, 9, 14, 21]
+
+# ------------------------------------------------------------
+# Dispatch
+# ------------------------------------------------------------
+dispatch:
+  sequencer: "instantly"
+  campaign_id: ""
+  dry_run: true                    # MUST be true unless status=locked
+
+# ------------------------------------------------------------
+# Lock contract (written by engine only)
+# ------------------------------------------------------------
+lock:
+  locked_at: ""
+  locked_by: ""
+  content_hash: ""                 # SHA-256 of all fields above this block

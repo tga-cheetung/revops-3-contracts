@@ -1,0 +1,7 @@
+.env
+*.pyc
+__pycache__/
+.DS_Store
+tenants/*/.env
+tenants/*/runs/
+!tenants/_templates/
